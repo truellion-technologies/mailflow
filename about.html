@@ -650,7 +650,7 @@
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor:pointer">Auto<span>Send</span></div>
+  <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor:pointer">Mail<span>Flow</span></div>
   <div class="nav-links">
     <a href="index.html#features">Features</a>
     <a href="index.html#how">How It Works</a>
@@ -659,7 +659,7 @@
     <a href="privacy.html" style="cursor:pointer">Privacy</a>
     <a href="terms.html" style="cursor:pointer">Terms</a>
     <a href="support.html" style="cursor:pointer">Support</a>
-    <a class="nav-cta" href="#">Install Free</a>
+    <a class="nav-cta" href="javascript:void(0)">Install Free</a>
   </div>
 </nav>
 
@@ -677,11 +677,188 @@
   <h2>Contact Information</h2>
   <ul>
     <li><strong>Company:</strong> Truellion Technologies</li>
-    <li><strong>General:</strong> <a href="mailto:truellion2@gmail.com" style="color:var(--orange)">truellion2@gmail.com</a></li>
-    <li><strong>Support:</strong> <a href="mailto:truellion2@gmail.com" style="color:var(--orange)">truellion2@gmail.com</a></li>
+    <li><strong>Email:</strong> <a href="mailto:hello@truellion.com" style="color:var(--orange)">hello@truellion.com</a></li>
     <li><strong>Product:</strong> AutoSend for Gmail™ — Google Workspace™ Add-on</li>
   </ul>
 
+<h2>Our Story</h2>
+<p>
+  Every great product is born out of frustration.
+  For us, that frustration was the state of email automation.
+  We noticed that professionals were forced to choose between two bad options:
+  either use complex, expensive third-party platforms that compromise privacy,
+  or send emails manually, wasting hours of valuable time.
+</p>
+<p>
+  We asked ourselves:
+  Why can't there be a simple tool that just works inside Gmail™?
+  Why do we need to export our contacts to another platform?
+  Why do so many mass emails end up in spam?
+</p>
+<p>
+  The answer to that last question was simple:
+  Sending too fast.
+  When you send hundreds of emails at the exact same second,
+  email providers immediately flag your account as a bot.
+  Your sender reputation plummets,
+  and your important messages never reach their destination.
+</p>
+<p>
+  That's when the idea for AutoSend (now MailFlow) was born.
+  We wanted to create a tool that sends emails the way a human would:
+  one by one,
+  with natural, randomized delays between each message.
+</p>
+
+<h2>Our Philosophy</h2>
+<p>
+  We believe that software should be an extension of your natural workflow.
+  It shouldn't require you to learn a new interface,
+  memorize new shortcuts,
+  or adapt your processes to fit the tool.
+  The tool should adapt to you.
+</p>
+<p>
+  This is why we built our solution exclusively as a Google Workspace™ Add-on.
+  By living natively inside the Gmail™ interface,
+  we eliminate the friction of switching context.
+  You compose your email the same way you always do.
+  You manage your contacts the same way you always do.
+  We just handle the delivery.
+</p>
+<p>
+  Furthermore, we believe in the principle of minimal data extraction.
+  In an era where tech companies hoard every data point they can find,
+  we take the opposite approach.
+  We only process the data absolutely necessary to deliver your emails.
+  We don't read your inbox.
+  We don't track your browsing history.
+  We don't sell your data to third parties.
+</p>
+
+<h2>The Technical Challenge</h2>
+<p>
+  Building a reliable batch-sending tool inside Google's infrastructure
+  presented unique technical challenges.
+  Google Apps Script™ has strict execution time limits.
+  A script can only run for a maximum of 6 minutes before it is forcefully terminated.
+</p>
+<p>
+  If you are trying to send 100 emails with a 1-minute delay between each,
+  that process takes 100 minutes.
+  Obviously, a simple loop would fail after the 6th email.
+</p>
+<p>
+  To solve this, we engineered a sophisticated state-management system
+  using Google Apps Script PropertiesService and Time-Driven Triggers.
+</p>
+<p>
+  When you start a batch, our system doesn't try to send everything at once.
+  Instead, it sends the first email,
+  calculates the exact timestamp for the next email based on your delay settings,
+  and schedules a future trigger.
+  The script then completely shuts down,
+  consuming zero resources.
+</p>
+<p>
+  When the scheduled time arrives,
+  Google's servers wake up our script.
+  The script checks the state,
+  sends the next email,
+  schedules the next trigger,
+  and shuts down again.
+</p>
+<p>
+  This architecture allows us to run indefinitely,
+  bypassing execution limits entirely,
+  while maintaining 100% compliance with Google's platform rules.
+</p>
+
+<h2>Security & Privacy by Design</h2>
+<p>
+  Because we operate within the Google Workspace™ ecosystem,
+  we inherit Google's world-class security infrastructure.
+  Authentication is handled entirely via OAuth 2.0.
+  This means we never see, store, or process your Google password.
+</p>
+<p>
+  When you grant our Add-on permissions,
+  you are authorizing a secure token that can be revoked by you at any time
+  from your Google Account settings.
+</p>
+<p>
+  We take our commitment to the Google API Services User Data Policy very seriously.
+  Our use of information received from Google APIs strictly adheres to the Limited Use requirements.
+</p>
+
+<h2>Who We Serve</h2>
+<p>
+  Our users come from diverse industries and backgrounds,
+  but they all share a common need:
+  reliable, scalable, and private email communication.
+</p>
+<h3>1. Startups & Founders</h3>
+<p>
+  For early-stage startups,
+  every email counts.
+  Whether you are reaching out to potential investors,
+  onboarding your first beta testers,
+  or announcing a new feature launch,
+  you need to ensure your message lands in the primary inbox.
+</p>
+<p>
+  Founders use our tool to send personalized updates to their stakeholders
+  without looking like they used a mass-mailing service.
+</p>
+
+<h3>2. Freelancers & Consultants</h3>
+<p>
+  Independent professionals rely on cold outreach and network nurturing
+  to maintain a steady pipeline of clients.
+</p>
+<p>
+  With our custom time delays,
+  freelancers can schedule their weekly outreach in one batch on Monday morning,
+  and let the system slowly deliver the emails throughout the day.
+  This maintains a healthy sender reputation and increases reply rates.
+</p>
+
+<h3>3. Real Estate Professionals</h3>
+<p>
+  Realtors need to send property alerts,
+  open house invitations,
+  and market updates to their client lists.
+</p>
+<p>
+  Since these emails often contain large images and attachments,
+  sending them all at once through a standard Gmail™ account is a surefire way
+  to trigger spam filters.
+  Our Safe Mode pacing ensures that these heavy emails are delivered smoothly.
+</p>
+
+<h3>4. Educational Institutions</h3>
+<p>
+  Teachers and administrators frequently need to communicate with parents and students.
+  Our tool allows them to send important announcements directly from their official school email addresses,
+  ensuring high deliverability and trust.
+</p>
+
+<h2>Looking to the Future</h2>
+<p>
+  We are constantly iterating and improving our platform based on user feedback.
+  While our core focus remains on simple, native batch sending,
+  we are exploring new ways to enhance the Gmail™ experience.
+</p>
+<p>
+  Future updates will focus on deeper integration with Google Sheets™
+  for advanced mail merging,
+  as well as enhanced analytics to track open rates
+  without compromising recipient privacy.
+</p>
+<p>
+  Thank you for trusting Truellion Technologies with your email automation needs.
+  We are honored to be a part of your daily workflow.
+</p>
   <br>
   <a class="btn-primary" href="index.html" style="display:inline-flex;align-items:center;gap:10px">← Back to Home</a>
 </div>
@@ -691,7 +868,7 @@
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <div class="nav-logo">Auto<span style="color:white">Send</span></div>
+      <div class="nav-logo">Mail<span style="color:white">Flow</span></div>
       <p>Smart batch email sending with custom time delays. Built for privacy and deliverability.</p>
     </div>
     <div class="footer-links">
@@ -700,7 +877,7 @@
         <a href="index.html#features">Features</a>
         <a href="index.html#how">How It Works</a>
         <a href="index.html#who">Who It's For</a>
-        <a href="#">Install Free</a>
+        <a href="javascript:void(0)">Install Free</a>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
